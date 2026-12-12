@@ -273,6 +273,11 @@ export default function CaseStudies() {
     return true;
   });
 
+  const showQampi =
+    (category === "All" || category === "Marketing") &&
+    (!search.trim() ||
+      "qampi linkedin prospecting claude code codex".includes(search.trim().toLowerCase()));
+
   // OBSERVER
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -468,9 +473,29 @@ export default function CaseStudies() {
               </article>
             );
           })}
+          {showQampi && (
+            <article className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-gradient-to-br from-neutral-800 via-neutral-850 to-neutral-800">
+              <div className="flex h-44 items-center justify-center bg-black text-3xl font-semibold tracking-tight text-white">
+                Qampi
+              </div>
+              <div className="space-y-3 p-5">
+                <h3 className="text-lg font-semibold">Qampi</h3>
+                <p className="text-sm text-neutral-300">LinkedIn prospecting with Claude Code and Codex</p>
+                <p className="text-sm text-neutral-400">
+                  Find LinkedIn prospects and draft a first message in read-only mode, without sending anything.
+                </p>
+                <a
+                  href="https://qampi.com/mcp"
+                  className="inline-flex rounded-md border border-neutral-600 px-3 py-2 text-sm font-medium text-white hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Qampi setup guide
+                </a>
+              </div>
+            </article>
+          )}
         </div>
 
-        {filtered.length === 0 && (
+        {filtered.length === 0 && !showQampi && (
           <div className="text-center text-neutral-500 mt-10">No matching projects.</div>
         )}
       </div>
